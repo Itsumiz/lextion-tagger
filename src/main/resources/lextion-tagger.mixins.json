@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "xyz.lextion.tagger.mixin",
+  "compatibilityLevel": "${java}",
+  "client": [
+    "PlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

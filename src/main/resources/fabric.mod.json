@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Tiny client-side tier tags for Lextion Tiers.",
+  "authors": [
+    "Lextion"
+  ],
+  "contact": {
+    "homepage": "https://lextion.xyz",
+    "sources": "https://github.com/Itsumiz/lextion-tagger"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "xyz.lextion.tagger.LextionTagger"
+    ]
+  },
+  "mixins": [
+    "lextion-tagger.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}"
+  }
+}
