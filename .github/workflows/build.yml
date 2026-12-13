@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -26,7 +26,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build both Minecraft targets
+      - name: Build every supported Minecraft version
         run: |
           chmod +x gradlew
           for version in 1.21.11 26.1 26.1.1 26.1.2 26.2 26.3 26.4; do
@@ -42,3 +42,48 @@ jobs:
           name: lextion-tagger-jars
           path: build/libs/**/*.jar
           if-no-files-found: error
+
+  release:
+    name: Release all versions
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download jars
+        uses: actions/download-artifact@v4
+        with:
+          name: lextion-tagger-jars
+          path: release
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^mod.version = "\(.*\)"/\1/p' stonecutter.properties.toml)
+          tag="v${version}"
+          mapfile -t jars < <(find release -type f -name '*.jar' | sort)
+          if [ "${#jars[@]}" -eq 0 ]; then
+            echo "No jars found"
+            exit 1
+          fi
+
+          notes=$(printf '%s\n' \
+            "Fabric client builds for Minecraft 1.21.11 through 26.4." \
+            "" \
+            "- API: https://lextion.xyz/api/minecraft/{uuid}" \
+            "- Config: config/lextion-tagger.json" \
+            "- License: MIT")
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${jars[@]}" --clobber
+          else
+            gh release create "$tag" "${jars[@]}" \
+              --target "$GITHUB_SHA" \
+              --title "Lextion Tagger v${version}" \
+              --notes "$notes"
+          fi
