@@ -20,6 +20,11 @@ The project uses [Stonecutter](https://stonecutter.kikugie.dev/) to build both
 targets from one source tree:
 
 - `1.21.11`
+- `26.1`
+- `26.1.1`
+- `26.1.2`
+- `26.2`
+- `26.3`
 - `26.4`
 
 ## Config
