@@ -20,6 +20,7 @@ public final class LextionTagger implements ClientModInitializer {
 
     public static TaggerConfig config() {
         if (config == null) config = TaggerConfig.load();
+        config = config.reloadIfChanged();
         return config;
     }
 }

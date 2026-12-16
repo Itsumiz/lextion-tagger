@@ -10,7 +10,10 @@ HT1 | Ooh_Netiyiy
 - Client-side only
 - No Fabric API dependency
 - No config GUI, keybind, search screen, update checker, or bundled icons
-- One HTTP lookup, cached for 5 minutes
+- Batched bulk lookups (one request per lobby, not per player)
+- Tags in the tab list and above heads; HT tiers bold, top-10 rank shown
+- Uses your lextion.xyz profile-card accent color when set
+- Config hot-reloads; edit it without restarting
 - UUID-based, so Minecraft name changes do not break the tag
 - Fabric only
 
@@ -34,7 +37,11 @@ On first launch it writes `config/lextion-tagger.json`:
 ```json
 {
   "enabled": true,
-  "mode": "best"
+  "mode": "best",
+  "tabList": true,
+  "showRank": true,
+  "showPeak": true,
+  "useCardColor": true
 }
 ```
 
@@ -46,7 +53,8 @@ Set `mode` to a mode slug such as `mace`, `sword`, `vanilla`, `axe`, `smp`,
 The mod reads:
 
 ```text
-GET https://lextion.xyz/api/minecraft/{uuid}
+POST https://lextion.xyz/api/minecraft/bulk   {"uuids": ["...", "..."]}
+GET  https://lextion.xyz/api/minecraft/{uuid}
 ```
 
 Example response:

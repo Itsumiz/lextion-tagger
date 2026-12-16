@@ -3,7 +3,8 @@
   "package": "xyz.lextion.tagger.mixin",
   "compatibilityLevel": "${java}",
   "client": [
-    "PlayerMixin"
+    "PlayerMixin",
+    "PlayerInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 1
