@@ -64,7 +64,7 @@ tasks {
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
-            register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)
+            register("loader", "0.19") // minimum loader; build uses deps.fabric_loader
         }
 
         filesMatching("fabric.mod.json") { expand(props) }
